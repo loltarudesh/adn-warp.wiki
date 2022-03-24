@@ -4,74 +4,7 @@ ADN is a collection of libraries and tools designed to create free autonomous ne
 
 documentation is available [here](TODO)
 
-WARNING: this project is in a quite early stage. It has been very crudely tested, and should therefore be considered bugged, and used with caution.
-
 We welcome gratefully any comment, reaction, question, suggestion or contribution to this project!
-
-## Test the program
-
-### Installation
-
-- clone this repository 
-> git clone ""git@github.com:loltarudesh/adn-warp.git"
-- install the [haskell stack tool](https://docs.haskellstack.org/en/stable/README/)
-
-
-### Execution
-
-A wrapper script called `run_adn.sh` is used to launch the program.
-It uses stack to download the dependencies and compile the program.
-
-In order to restrict priviledged execution, this process requires two phases to be runned. a first stage is needed to generate internal configurations files, before actually running the program.
-
-- First, the source code of the privillegied process is generated, so you can check its content
-- Second, the program compiles theses process and runs the ADN process without any privillege in the ```scripts/``` repository. 
-
-The privilleges are required to:
-
-- create a tun interface
-- set an IP address on both of the physical interface and the tun interface
-- enable the IP routing and create the NAT rule (in case of a gateway daemon)
-
-All the relevant parameters can be configured through comand line arguments.
-Below are a few simple usage example. However, we tried to make this program highly parametrizable, and the option ```-h``` (```--help```) lists the available possibilities.
-
-
-#### The gateway
-
-- generate the config:
-> ./run_adn.sh genconf link-UDP --wlan-iface wlan0 --phy-ip 10.10.0.1 --warp --server --gateway eth0
-
-- run the program:
-> ./run_adn.sh run link-UDP --wlan-iface wlan0 --phy-ip 10.10.0.1 --warp --id 1 --server --gateway eth0
-
-#### The client
-
-- generate the config:
-> ./run_adn.sh genconf link-UDP --wlan-iface wlan0 --phy-ip 10.10.0.2 --warp --client
-
-- run the program:
-> ./run_adn.sh run link-UDP --wlan-iface wlan0 --phy-ip 10.10.0.2 --warp --id 1 --client
-
-#### The relay
-
-- generate the config:
-> ./run_adn.sh genconf link-UDP --wlan-iface wlan0 --phy-ip 10.10.0.3 --warp 
-
-- run the program:
-> ./run_adn.sh run link-UDP --wlan-iface wlan0 --phy-ip 10.10.0.3 --warp --id 3
-
-
-#### Simulation
-
-You can also simulate a network with many user. This is quite useless, but allows you to check out the project, without having to type your password!
-
-No configuration needed, only:
-> ./run_adn.sh run test chain 
-
-if you've previously generated configuration, it will ask for a sudo. You only need to clear the configuration, with::
-> ./ run_adn.sh genconf test
-
 
 
 ## Autonomous networks
