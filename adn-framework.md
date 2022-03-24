@@ -5,9 +5,6 @@ it is simply imported with:
 import ADN
 ```
 
-
-[[_TOC_]]
-
 ## Pipelines
 A pipeline is a chain of modules dealing with packets, between the network layer up to the application layer. By convention, the start of a pipeline is the network, and the end the application. The different modules in a pipeline communicate together through Channels.
 
